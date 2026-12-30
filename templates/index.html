@@ -1,1 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4XSTAR — Guest Generator Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient-1: #0f172a;
+            --bg-gradient-2: #1e1b4b;
+            --bg-gradient-3: #0b1120;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-highlight: rgba(255, 255, 255, 0.22);
+            --accent-blue: #38bdf8;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+            --tg-color: #229ED9;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 16px 64px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Cinematic Ambient Glow Orbs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        body::before {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, #38bdf8, #6366f1);
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, #a855f7, #ec4899);
+            bottom: -90px;
+            right: -90px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header / Brand */
+        .header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .brand-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 10px var(--accent-emerald);
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(120deg, #ffffff 0%, #bae6fd 50%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-highlight);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        input, select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:hover, select:hover {
+            border-color: rgba(255, 255, 255, 0.26);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-blue);
+            background: rgba(15, 23, 42, 0.65);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+
+        select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Primary Button */
+        .btn-generate {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(99, 102, 241, 0.42);
+            filter: brightness(1.06);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Sleek Glass Terminal */
+        .terminal-wrapper {
+            background: rgba(9, 13, 24, 0.62);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+            margin-bottom: 18px;
+        }
+
+        .terminal-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .window-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .win-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .win-dot.red { background: #fb7185; }
+        .win-dot.yellow { background: #fbbf24; }
+        .win-dot.green { background: #34d399; }
+
+        .terminal-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 0.6px;
+        }
+
+        .btn-clear {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-clear:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .console {
+            padding: 14px 16px;
+            height: 190px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .console::-webkit-scrollbar {
+            width: 5px;
+        }
+        .console::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+        }
+
+        .log-line {
+            margin-bottom: 4px;
+            word-break: break-word;
+            display: flex;
+            gap: 8px;
+        }
+
+        .log-time { color: #64748b; user-select: none; }
+        .log-info { color: #bae6fd; }
+        .log-ok { color: var(--accent-emerald); }
+        .log-warn { color: var(--accent-amber); }
+        .log-err { color: var(--accent-rose); }
+
+        /* Download Card */
+        .download-card {
+            display: none;
+            background: rgba(52, 211, 153, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 18px;
+            padding: 16px 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            animation: slideUp 0.35s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .file-meta h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent-emerald);
+            margin-bottom: 3px;
+        }
+
+        .file-meta span {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .btn-download {
+            text-decoration: none;
+            background: var(--accent-emerald);
+            color: #064e3b;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(52, 211, 153, 0.25);
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* Bottom Glassmorphism Contact Support Button */
+        .support-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 15px 20px;
+            border-radius: 16px;
+            background: rgba(34, 158, 217, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            color: #e0f2fe;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+        }
+
+        .support-btn:hover {
+            background: rgba(34, 158, 217, 0.26);
+            border-color: rgba(56, 189, 248, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(34, 158, 217, 0.25);
+        }
+
+        .support-btn:active {
+            transform: translateY(0);
+        }
+
+        .support-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: #38bdf8;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Brand Header -->
+    <div class="header">
+        <div class="brand-pill">
+            <span class="dot"></span>
+            4XSTAR • OB56 ENGINE
+        </div>
+        <h1>4XSTAR Guest Generator</h1>
+        <p>Clean Glassmorphism Console • Fast Batch Account Creator</p>
+    </div>
+
+    <!-- Main Glass Control Card -->
+    <div class="glass-card">
+        <div class="form-group">
+            <label for="region">Target Region</label>
+            <select id="region">
+                <option value="IND" selected>IND — India</option>
+                <option value="BD">BD — Bangladesh</option>
+                <option value="BR">BR — Brazil</option>
+                <option value="ID">ID — Indonesia</option>
+                <option value="TH">TH — Thailand</option>
+                <option value="VN">VN — Vietnam</option>
+                <option value="ME">ME — Middle East</option>
+                <option value="SG">SG — Singapore</option>
+                <option value="PK">PK — Pakistan</option>
+                <option value="USA">USA — United States</option>
+                <option value="EUROPE">EUROPE — EU</option>
+                <option value="RU">RU — Russia</option>
+                <option value="NA">NA — North America</option>
+                <option value="SAC">SAC — South America</option>
+                <option value="TW">TW — Taiwan</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="prefix">Nickname Prefix</label>
+            <input type="text" id="prefix" value="4XSTAR" placeholder="e.g. 4XSTAR">
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="count">Account Count</label>
+                <input type="number" id="count" value="2" min="1" max="50">
+            </div>
+            <div class="form-group">
+                <label for="workers">Threads (1–4)</label>
+                <input type="number" id="workers" value="2" min="1" max="4">
+            </div>
+        </div>
+
+        <button class="btn-generate" id="genBtn" onclick="startGeneration()">
+            <span class="spinner" id="spinner"></span>
+            <span id="btnText">Generate Accounts</span>
+        </button>
+    </div>
+
+    <!-- Clean Glass Terminal -->
+    <div class="terminal-wrapper">
+        <div class="terminal-bar">
+            <div class="window-controls">
+                <span class="win-dot red"></span>
+                <span class="win-dot yellow"></span>
+                <span class="win-dot green"></span>
+            </div>
+            <span class="terminal-title">4XSTAR-terminal — live logs</span>
+            <button class="btn-clear" onclick="clearLogs()">Clear</button>
+        </div>
+        <div class="console" id="console">
+            <div class="log-line">
+                <span class="log-time">[INIT]</span>
+                <span class="log-info">4XSTAR Guest Generator ready.</span>
+            </div>
+            <div class="log-line">
+                <span class="log-time">[INFO]</span>
+                <span class="log-info">Choose region, prefix & count, then press Generate.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Output Card -->
+    <div class="download-card" id="downloadCard">
+        <div class="file-meta">
+            <h3 id="fileName">Accounts-IND.json</h3>
+            <span id="fileMeta">Ready to download • Open in MT Manager / ZArchiver</span>
+        </div>
+        <a href="#" id="downloadLink" class="btn-download" download>Download</a>
+    </div>
+
+    <!-- Contact Support Telegram Button -->
+    <a class="support-btn" href="https://t.me/+bgaYDlN9r1dmZDVl" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Contact Support (Telegram)</span>
+    </a>
+
+    <div class="footer">Powered by 4XSTAR Engine</div>
+</div>
+
+<script>
+    const consoleEl = document.getElementById('console');
+    const genBtn = document.getElementById('genBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('spinner');
+    const downloadCard = document.getElementById('downloadCard');
+    const fileNameEl = document.getElementById('fileName');
+    const fileMetaEl = document.getElementById('fileMeta');
+    const downloadLink = document.getElementById('downloadLink');
+
+    function addLog(msg, type = 'info') {
+        const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        const div = document.createElement('div');
+        div.className = 'log-line';
+        div.innerHTML = `<span class="log-time">[${time}]</span><span class="log-${type}">${msg}</span>`;
+        consoleEl.appendChild(div);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function clearLogs() {
+        consoleEl.innerHTML = '';
+        addLog('Terminal cleared.', 'info');
+    }
+
+    async function startGeneration() {
+        const region = document.getElementById('region').value;
+        const prefix = document.getElementById('prefix').value.trim() || '4XSTAR';
+        const count = parseInt(document.getElementById('count').value) || 1;
+        const workers = parseInt(document.getElementById('workers').value) || 2;
+
+        if (count < 1) {
+            addLog('Please enter a valid account count (minimum 1).', 'err');
+            return;
+        }
+
+        genBtn.disabled = true;
+        spinner.style.display = 'inline-block';
+        btnText.textContent = 'Generating...';
+        downloadCard.style.display = 'none';
+
+        addLog(`Starting batch: ${count} account(s) • Region: ${region} • Prefix: ${prefix}`, 'warn');
+        addLog(`Running ${workers} worker thread(s)...`, 'info');
+
+        let attempt = 0;
+        let success = false;
+
+        while (!success) {
+            attempt++;
+            try {
+                if (attempt > 1) {
+                    addLog(`Retrying connection... (Attempt #${attempt})`, 'warn');
+                }
+
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ region, prefix, count, workers })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.status === 'success') {
+                    success = true;
+                    addLog(`Done! Successfully generated ${data.generated} account(s).`, 'ok');
+                    addLog(`Saved file: ${data.file}`, 'ok');
+
+                    fileNameEl.textContent = data.file;
+                    fileMetaEl.textContent = `${data.generated} account(s) saved • Tap Download to open`;
+                    downloadLink.href = data.download_url;
+                    downloadLink.setAttribute('download', data.file);
+                    downloadCard.style.display = 'flex';
+                } else {
+                    addLog(`Server busy (${data.message || 'Error'}). Retrying in 3s...`, 'err');
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+                }
+            } catch (err) {
+                addLog(`Slow/Lost network (${err.message}). Retrying in 3s...`, 'err');
+                await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+        }
+
+        genBtn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = 'Generate Accounts';
+    }
+
+</script>
+
+</body>
+</html>
 
